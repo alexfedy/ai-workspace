@@ -14,7 +14,6 @@
     grid: $('#grid'),
     searchInput: $('#searchInput'),
     chips: $('#categoryChips'),
-    statsLine: $('#statsLine'),
     addBtn: $('#addBtn'),
     importBtn: $('#importBtn'),
     exportBtn: $('#exportBtn'),
@@ -104,18 +103,18 @@
   function seedBookmarks() {
     const now = new Date().toISOString();
     const seeds = [
-      ['ChatGPT', 'https://chatgpt.com', 'Assistant', 'OpenAI’s general-purpose assistant for writing, research, and coding.'],
-      ['Claude', 'https://claude.ai', 'Assistant', 'Thoughtful long-form writing, analysis, and coding from Anthropic.'],
-      ['Perplexity', 'https://www.perplexity.ai', 'Research', 'AI answer engine with cited, real-time web results.'],
-      ['Gemini', 'https://gemini.google.com', 'Assistant', 'Google’s multimodal assistant, tied into Workspace and Search.'],
-      ['Cursor', 'https://cursor.com', 'Coding', 'AI-first code editor for refactoring and agentic coding.'],
-      ['GitHub Copilot', 'https://github.com/features/copilot', 'Coding', 'Inline code completions and chat inside your editor.'],
-      ['v0', 'https://v0.app', 'Coding', 'Generate production-ready React and Tailwind UI from prompts.'],
-      ['Midjourney', 'https://www.midjourney.com', 'Image', 'High-aesthetic image generation via prompts and explore feeds.'],
-      ['Runway', 'https://runwayml.com', 'Video', 'Text-to-video generation and AI video editing tools.'],
-      ['ElevenLabs', 'https://elevenlabs.io', 'Audio', 'Realistic voice generation, cloning, and dubbing.'],
-      ['Suno', 'https://suno.com', 'Audio', 'Generate full songs with vocals from a text prompt.'],
-      ['Notion AI', 'https://www.notion.so/product/ai', 'Productivity', 'Writing, summarization, and search inside Notion.'],
+      ['ChatGPT', 'https://chatgpt.com', 'Assistant', 'Quick questions and rough drafts'],
+      ['Claude', 'https://claude.ai', 'Assistant', 'Long drafts, code review'],
+      ['Perplexity', 'https://www.perplexity.ai', 'Research', 'When I need sources'],
+      ['Gemini', 'https://gemini.google.com', 'Assistant', 'Docs and Sheets help'],
+      ['Cursor', 'https://cursor.com', 'Coding', 'Main editor'],
+      ['GitHub Copilot', 'https://github.com/features/copilot', 'Coding', 'Inline autocomplete in other editors'],
+      ['v0', 'https://v0.app', 'Coding', 'Fast UI prototypes'],
+      ['Midjourney', 'https://www.midjourney.com', 'Image', 'Images and moodboards'],
+      ['Runway', 'https://runwayml.com', 'Video', 'Quick video edits'],
+      ['ElevenLabs', 'https://elevenlabs.io', 'Audio', 'Voiceovers and narration'],
+      ['Suno', 'https://suno.com', 'Audio', 'Song ideas'],
+      ['Notion AI', 'https://www.notion.so/product/ai', 'Productivity', 'Meeting notes and summaries'],
     ];
     return seeds.map(([name, url, category, notes]) => ({
       id: uid(),
@@ -243,21 +242,6 @@
     els.chips.innerHTML = html;
   }
 
-  function updateStats(visibleCount) {
-    const total = state.bookmarks.length;
-    const categories = categoryCounts().size;
-    let text;
-    if (total === 0) {
-      text = 'No bookmarks yet — add your first AI tool.';
-    } else if (isFiltered()) {
-      text = 'Showing ' + visibleCount + ' of ' + total + ' bookmark' + plural(total);
-    } else {
-      text = total + ' bookmark' + plural(total);
-      if (categories > 0) text += ' across ' + categories + ' categor' + (categories === 1 ? 'y' : 'ies');
-    }
-    els.statsLine.textContent = text;
-  }
-
   function cardTemplate(b, index, animate, filtered) {
     const host = hostnameOf(b.url);
     const initial = (b.name.trim().charAt(0) || '?').toUpperCase();
@@ -302,8 +286,8 @@
         '<div class="empty">' +
           '<div class="empty-icon">' + ICONS.bookmark + '</div>' +
           '<h2>No bookmarks yet</h2>' +
-          '<p>Add your first AI tool and it will show up here as a bookmark card.</p>' +
-          '<button type="button" class="btn btn-primary" data-empty-action="add">' + ICONS.plus + '<span>Add bookmark</span></button>' +
+          '<p>Add your first AI tool and it will show up here.</p>' +
+          '<button type="button" class="btn btn-primary" data-empty-action="add">' + ICONS.plus + '<span>Add</span></button>' +
         '</div>'
       );
     }
@@ -324,7 +308,6 @@
     renderChips(counts);
 
     const list = filteredBookmarks();
-    updateStats(list.length);
 
     const animate = !firstRenderDone;
     const filtered = isFiltered();
@@ -382,8 +365,8 @@
       els.bmNotes.value = bookmark.notes || '';
     } else {
       els.bookmarkDialogTitle.textContent = 'Add bookmark';
-      els.bookmarkDialogSub.textContent = 'Save a tool to your workspace.';
-      els.bmSubmitBtn.textContent = 'Add bookmark';
+      els.bookmarkDialogSub.textContent = 'Save a tool to your list.';
+      els.bmSubmitBtn.textContent = 'Add';
     }
 
     els.bookmarkDialog.showModal();

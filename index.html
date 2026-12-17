@@ -32,7 +32,7 @@
         <span class="brand-mark" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c.6 5.4 4.6 9.4 10 10-5.4.6-9.4 4.6-10 10-.6-5.4-4.6-9.4-10-10 5.4-.6 9.4-4.6 10-10Z"/></svg>
         </span>
-        <span class="brand-name">AI Workspace</span>
+        <span class="brand-name">My tools</span>
       </a>
 
       <div class="header-actions">
@@ -60,29 +60,22 @@
           <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
             <path d="M12 5v14M5 12h14"/>
           </svg>
-          <span>Add bookmark</span>
+          <span>Add</span>
         </button>
       </div>
     </div>
   </header>
 
   <main id="main">
-    <section class="page-head">
-      <p class="eyebrow">Personal toolkit</p>
-      <h1>Your AI toolkit.</h1>
-      <p class="lede">Every model, editor, and generator you rely on — one click away. Stored privately in this browser.</p>
-    </section>
-
     <section class="controls" aria-label="Search and filter bookmarks">
       <div class="controls-row">
         <div class="search">
           <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/>
           </svg>
-          <input id="searchInput" type="search" placeholder="Search tools, accounts, notes…" autocomplete="off" spellcheck="false" aria-label="Search bookmarks">
+          <input id="searchInput" type="search" placeholder="Search" autocomplete="off" spellcheck="false" aria-label="Search bookmarks">
           <kbd class="search-kbd" aria-hidden="true">/</kbd>
         </div>
-        <p class="result-count" id="statsLine"></p>
       </div>
       <div class="chips" id="categoryChips" role="group" aria-label="Filter by category"></div>
     </section>
@@ -94,8 +87,7 @@
 
   <footer class="site-footer">
     <div class="footer-inner">
-      <p>Saved in this browser only.</p>
-      <p>Use Export for a JSON backup.</p>
+      <p>Saved in this browser only. Export to back up.</p>
     </div>
   </footer>
 
@@ -145,7 +137,7 @@
 
       <div class="dialog-actions">
         <button type="button" class="btn btn-ghost" data-close-dialog>Cancel</button>
-        <button type="submit" class="btn btn-primary" id="bmSubmitBtn">Add bookmark</button>
+        <button type="submit" class="btn btn-primary" id="bmSubmitBtn">Add</button>
       </div>
     </form>
   </dialog>
