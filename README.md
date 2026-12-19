@@ -17,7 +17,8 @@ Built as a zero-dependency static site — no build step, no framework, no datab
 - **Search & filter** - search across name, URL, account, category, and notes; filter by category tabs with counts
 - **Light & dark themes** — near-neutral off-white / near-black surfaces, follows your system preference by default, toggle in the header (persisted)
 - **Focused UI details** — slim translucent sticky nav, hairline borders, category tabs with a single accent indicator, card actions that reveal on hover/focus (always visible on touch), and subtle 150–250ms motion
-- **Seed data** — starts with 12 popular AI tools so the dashboard isn't empty
+- **Seed data** — starts with 25 popular AI tools so the dashboard isn't empty
+- **Seed updates** — when the seed list gains tools, existing lists pick up only the ones you don't already have (matched by name or by host + path); your entries, notes, edits, and deletions are left alone
 - **LocalStorage persistence** — changes are saved in your browser automatically
 - **JSON import / export** — back up your bookmarks, restore them, or move between browsers/devices (merge or replace)
 - **Accessible & responsive** — native `<dialog>` modals, keyboard focus states, `prefers-reduced-motion` support, mobile-friendly layout
@@ -48,6 +49,7 @@ Reordering is disabled while a search or category filter is active — clear fil
 
 - Bookmarks are stored under `localStorage` key `ai-workspace:bookmarks:v1`
 - Theme preference is stored under `ai-workspace:theme`
+- The last applied seed version is stored under `ai-workspace:seed-version`. On load, if a list predates the current seed version, any seed tool you don't already have is appended once, and the version is recorded so deletions stick. A deliberately empty list stays empty.
 - Export downloads `ai-workspace-bookmarks-YYYY-MM-DD.json`:
 
 ```json

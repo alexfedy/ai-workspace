@@ -7,6 +7,9 @@
 
   const STORAGE_KEY = 'ai-workspace:bookmarks:v1';
   const THEME_KEY = 'ai-workspace:theme';
+  const SEED_KEY = 'ai-workspace:seed-version';
+  // Bump when seedBookmarks() gains new entries, so existing lists pick them up once.
+  const SEED_VERSION = 2;
 
   const $ = (sel, root = document) => root.querySelector(sel);
 
@@ -96,6 +99,17 @@
     }
   }
 
+  function urlKey(url) {
+    try {
+      const parsed = new URL(url);
+      const host = parsed.hostname.toLowerCase().replace(/^www\./i, '');
+      const path = parsed.pathname.replace(/\/+$/, '');
+      return host + path;
+    } catch (e) {
+      return String(url || '').trim().toLowerCase();
+    }
+  }
+
   /* ------------------------------------------------------------------------
      State & persistence
      ------------------------------------------------------------------------ */
@@ -115,6 +129,21 @@
       ['ElevenLabs', 'https://elevenlabs.io', 'Audio', 'Voiceovers and narration'],
       ['Suno', 'https://suno.com', 'Audio', 'Song ideas'],
       ['Notion AI', 'https://www.notion.so/product/ai', 'Productivity', 'Meeting notes and summaries'],
+
+      // Added in seed version 2
+      ['Grok', 'https://grok.com', 'Assistant', 'Real-time answers with X context'],
+      ['Le Chat', 'https://chat.mistral.ai', 'Assistant', 'Fast chat, generous free tier'],
+      ['NotebookLM', 'https://notebooklm.google.com', 'Research', 'Chat with your own sources'],
+      ['Windsurf', 'https://windsurf.com', 'Coding', 'Agentic editor'],
+      ['Bolt', 'https://bolt.new', 'Coding', 'Full apps from one prompt'],
+      ['Lovable', 'https://lovable.dev', 'Coding', 'Prompt to working product'],
+      ['Devin', 'https://app.devin.ai', 'Coding', 'Hand off tickets to an agent'],
+      ['Stitch', 'https://stitch.google.com', 'Design', 'Quick design mockups'],
+      ['Ideogram', 'https://ideogram.ai', 'Image', 'Readable text in images'],
+      ['Kling', 'https://klingai.com', 'Video', 'Longer AI video clips'],
+      ['Udio', 'https://www.udio.com', 'Audio', 'Song ideas and stems'],
+      ['Manus', 'https://manus.im', 'Productivity', 'General agent for multi-step tasks'],
+      ['n8n', 'https://n8n.io', 'Productivity', 'Wire your tools into workflows'],
     ];
     return seeds.map(([name, url, category, notes]) => ({
       id: uid(),
@@ -143,6 +172,52 @@
     };
   }
 
+  function markSeedVersion() {
+    try {
+      localStorage.setItem(SEED_KEY, String(SEED_VERSION));
+    } catch (e) { /* ignore */ }
+  }
+
+  // Adds seed tools that arrived in a newer seed version to an existing list.
+  // Anything the user already has (same name, or same host + path) is skipped,
+  // and their entries keep their own details, notes, and position.
+  function mergeNewSeeds(list) {
+    if (list.length === 0) return list;
+
+    let applied = 0;
+    try {
+      applied = Number(localStorage.getItem(SEED_KEY)) || 0;
+    } catch (e) {
+      return list;
+    }
+    if (applied >= SEED_VERSION) return list;
+
+    const names = new Set(list.map((b) => b.name.toLowerCase()));
+    const urls = new Set(list.map((b) => urlKey(b.url)));
+    const added = [];
+
+    for (const seed of seedBookmarks()) {
+      const name = seed.name.toLowerCase();
+      const key = urlKey(seed.url);
+      if (names.has(name) || urls.has(key)) continue;
+      names.add(name);
+      urls.add(key);
+      added.push(seed);
+    }
+
+    const merged = list.concat(added);
+
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
+      localStorage.setItem(SEED_KEY, String(SEED_VERSION));
+    } catch (e) {
+      return list;
+    }
+
+    seedAddCount = added.length;
+    return merged;
+  }
+
   function loadBookmarks() {
     let raw = null;
     try {
@@ -150,11 +225,14 @@
     } catch (e) {
       return seedBookmarks();
     }
-    if (raw === null) return seedBookmarks();
+    if (raw === null) {
+      markSeedVersion();
+      return seedBookmarks();
+    }
     try {
       const parsed = JSON.parse(raw);
       if (!Array.isArray(parsed)) return [];
-      return parsed.map(sanitizeBookmark).filter(Boolean);
+      return mergeNewSeeds(parsed.map(sanitizeBookmark).filter(Boolean));
     } catch (e) {
       return [];
     }
@@ -169,6 +247,8 @@
       return false;
     }
   }
+
+  let seedAddCount = 0;
 
   const state = {
     bookmarks: loadBookmarks(),
@@ -882,4 +962,8 @@
 
   applyTheme(document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light');
   render();
+
+  if (seedAddCount > 0) {
+    toast('Added ' + seedAddCount + ' new tool' + plural(seedAddCount) + ' to your list');
+  }
 })();
