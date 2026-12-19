@@ -9,7 +9,7 @@
   const THEME_KEY = 'ai-workspace:theme';
   const SEED_KEY = 'ai-workspace:seed-version';
   // Bump when seedBookmarks() gains new entries, so existing lists pick them up once.
-  const SEED_VERSION = 2;
+  const SEED_VERSION = 3;
 
   const $ = (sel, root = document) => root.querySelector(sel);
 
@@ -144,6 +144,28 @@
       ['Udio', 'https://www.udio.com', 'Audio', 'Song ideas and stems'],
       ['Manus', 'https://manus.im', 'Productivity', 'General agent for multi-step tasks'],
       ['n8n', 'https://n8n.io', 'Productivity', 'Wire your tools into workflows'],
+
+      // Added in seed version 3
+      ['DeepSeek', 'https://chat.deepseek.com', 'Assistant', 'Open models, strong reasoning'],
+      ['Microsoft Copilot', 'https://copilot.com', 'Assistant', 'Windows and Office sidekick'],
+      ['Qwen Chat', 'https://chat.qwen.ai', 'Assistant', 'Free chat with Qwen models'],
+      ['Elicit', 'https://elicit.com', 'Research', 'Find and summarise papers'],
+      ['Consensus', 'https://consensus.app', 'Research', 'Answers backed by studies'],
+      ['Codex', 'https://chatgpt.com/codex', 'Coding', 'Delegate tasks to a coding agent'],
+      ['Replit', 'https://replit.com', 'Coding', 'Build and host in the browser'],
+      ['Warp', 'https://www.warp.dev', 'Coding', 'Agentic terminal'],
+      ['Zed', 'https://zed.dev', 'Coding', 'Fast editor with AI built in'],
+      ['Adobe Firefly', 'https://firefly.adobe.com', 'Image', 'Licensed images and edits'],
+      ['Leonardo', 'https://leonardo.ai', 'Image', 'Game art and concept frames'],
+      ['Recraft', 'https://www.recraft.ai', 'Image', 'Vector art and brand assets'],
+      ['Pika', 'https://pika.art', 'Video', 'Short clips from a prompt'],
+      ['Luma', 'https://lumalabs.ai/app', 'Video', 'Dream Machine video and scenes'],
+      ['Google Flow', 'https://flow.google.com', 'Video', 'Veo-powered scene building'],
+      ['Murf', 'https://murf.ai', 'Audio', 'Studio voiceovers'],
+      ['Descript', 'https://www.descript.com', 'Audio', 'Edit audio by editing text'],
+      ['Figma Make', 'https://www.figma.com/make', 'Design', 'Prompt to Figma frames'],
+      ['Gamma', 'https://gamma.app', 'Productivity', 'Decks and docs from a prompt'],
+      ['Zapier', 'https://zapier.com', 'Productivity', 'Automate across your apps'],
     ];
     return seeds.map(([name, url, category, notes]) => ({
       id: uid(),

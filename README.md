@@ -17,7 +17,7 @@ Built as a zero-dependency static site — no build step, no framework, no datab
 - **Search & filter** - search across name, URL, account, category, and notes; filter by category tabs with counts
 - **Light & dark themes** — near-neutral off-white / near-black surfaces, follows your system preference by default, toggle in the header (persisted)
 - **Focused UI details** — slim translucent sticky nav, hairline borders, category tabs with a single accent indicator, card actions that reveal on hover/focus (always visible on touch), and subtle 150–250ms motion
-- **Seed data** — starts with 25 popular AI tools so the dashboard isn't empty
+- **Seed data** — starts with 45 popular AI tools so the dashboard isn't empty
 - **Seed updates** — when the seed list gains tools, existing lists pick up only the ones you don't already have (matched by name or by host + path); your entries, notes, edits, and deletions are left alone
 - **LocalStorage persistence** — changes are saved in your browser automatically
 - **JSON import / export** — back up your bookmarks, restore them, or move between browsers/devices (merge or replace)
