@@ -257,7 +257,7 @@
             '<img src="' + escapeHtml(faviconSrc) + '" alt="" loading="lazy" referrerpolicy="no-referrer" data-favicon>' +
           '</span>' +
           '<div class="card-title">' +
-            '<h3><a href="' + escapeHtml(b.url) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(b.name) + '</a></h3>' +
+            '<h3><a class="card-link" href="' + escapeHtml(b.url) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(b.name) + '</a></h3>' +
             '<p class="domain">' + escapeHtml(host) + '</p>' +
           '</div>' +
           '<button type="button" class="icon-btn drag-handle" aria-label="Reorder ' + escapeHtml(b.name) + '" title="' + gripTitle + '"' +

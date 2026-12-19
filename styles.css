@@ -591,6 +591,15 @@ main {
   text-underline-offset: 3px;
 }
 
+/* The title link is stretched across the whole card, so any click on the
+   card opens the tool. Interactive bits below are lifted above it. */
+.card-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-card);
+}
+
 .domain {
   margin-top: 2px;
   font-family: var(--font-mono);
@@ -604,6 +613,8 @@ main {
 
 /* Hover-revealed affordances; always visible on touch and keyboard focus */
 .drag-handle {
+  position: relative;
+  z-index: 1;
   flex-shrink: 0;
   margin: -4px -6px 0 0;
   color: var(--muted);
@@ -693,6 +704,8 @@ main {
 }
 
 .card-actions {
+  position: relative;
+  z-index: 1;
   display: flex;
   align-items: center;
   gap: 2px;
